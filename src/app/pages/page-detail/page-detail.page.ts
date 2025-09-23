@@ -40,7 +40,59 @@ export class PageDetailPage implements OnInit {
     await loading.present();
     this.data.getItem(this.itemId!).subscribe(res => {
       loading.dismiss();
-    })
+
+      if(res){
+        this.item = res;
+      } else{
+        this.presentToast('Item não encontrado!', 'danger');
+
+        this.router.navigate('/home');
+      }
+    }, err => {
+      loading.dismiss();
+      this.presentToast('Erro ao carregar item.', 'danger');
+
+      this.router.navigateByUrl('/home');
+    });
   }
 
+  async saveItem(){
+    const loading= await this.LoadingController.create({
+      message: 'Salvando item...'
+    });
+
+    await loading.present();
+
+    if(this.isNewItem){
+      this.data.addItem(this.item).then(() => {
+        loading.dismiss();
+
+        this.presentToast('Item adicionado com sucesso!', 'success');
+
+        this.router.navigateByUrl('/home');
+      }, err => {
+        loading.dismiss();
+
+        this.presentToast('Erro ao adicionar item.', 'danger');
+      });
+    }else{
+      this.data.updateItem(this.item).then(() => {
+        loading.dismiss();
+
+        this.presentToast('Item atualizado com sucesso!', 'success');
+
+        this.router.navigateByUrl('/home');
+      }, err => {
+        loading.dismiss();
+
+        this.presentToast('Erro ao atualizar item.', 'danger');
+      })
+    }
+
+  }
+
+
+  async presentToast(message: string, color: string = 'primary'){
+
+  }
 }
