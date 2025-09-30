@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 
-import { Data, Item } from '../services/data';
+import { Data, Pet, Cuidador } from '../services/data.service';
 import { Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
 @Component({
@@ -11,7 +11,8 @@ import { AlertController } from '@ionic/angular';
 })
 export class HomePage {
 
-  items: Item[] = [];
+  pets: Pet[] = [];
+  cuidadores: Cuidador[] = [];
 
   constructor(
     private data: Data,
@@ -20,33 +21,64 @@ export class HomePage {
   ) {}
 
   ngOnInit(){
-    this.data.getItems().subscribe(res => {
-      this.items = res;
+    this.data.getPets().subscribe(res => {
+      this.pets = res;
+    });
+    this.data.getCuidadores().subscribe(res => {
+      this.cuidadores = res;
     });
   }
 
-  addItem(){
-    this.router.navigateByUrl('/item-detail');
+  addPet(){
+    this.router.navigateByUrl('/page-detail');
+  }
+  addCuidador(){
+    this.router.navigateByUrl('/cuidador-detail');
   }
 
-  editItem(item: Item){
-    this.router.navigateByUrl(`item-detail/${item.id}`);
+  editPet(pet: Pet){
+    this.router.navigateByUrl(`/page-detail/${pet.id}`);
   }
 
-  async deleteItem(id: string){
+  editCuidador(cuidador: Cuidador){
+    this.router.navigateByUrl(`/cuidador-detail/${cuidador.id}`);
+  }
+
+  async deletePet(id: string){
     const alert = await this.alertController.create({
       header: 'Confirmar exclusão',
-      message: 'Tem certeza que deseja excluir este item?',
+      message: 'Tem certeza que deseja excluir este pet?',
       buttons: [
         {
           text: 'Cancelar',
           role: 'cancel',
-          cssClass: 'secondary',
+          cssClass: 'tertiary',
         },
         {
           text: 'Excluir',
           handler: () => {
-            this.data.deleteItem(id);
+            this.data.deletePet(id);
+          },
+        },
+      ],
+    });
+    await alert.present();
+  }
+
+  async deleteCuidador(id: string){
+    const alert = await this.alertController.create({
+      header: 'Confirmar exclusão',
+      message: 'Tem certeza que deseja excluir este cuidador?',
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel',
+          cssClass: 'tertiary',
+        },
+        {
+          text: 'Excluir',
+          handler: () => {
+            this.data.deleteCuidador(id);
           },
         },
       ],
