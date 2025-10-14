@@ -15,12 +15,12 @@
     <ion-input type="password" [(ngModel)]="senha"></ion-input>
   </ion-item>
 
- <ion-button expand="full" (click)="login()" class="ion-margin-top">Entrar</ion-button>
+ <ion-button expand="full" (click)="login()" class="ion-margin-top" color="tertiary">Entrar</ion-button>
 
- <ion-button expand="full" color="danger" (click)="loginGoogle()">Entrar com Google</ion-button>
+ <ion-button expand="full" color="secondary" (click)="loginGoogle()">Google <ion-icon name="logo-google"></ion-icon></ion-button>
 
  <ion-router-link routerLink="/register">
-  <ion-button expand="full" fill="clear" class="ion-margin-top">Criar conta</ion-button>
+  <ion-button expand="full" fill="clear" class="ion-margin-top" color="secondary">Criar conta</ion-button>
  </ion-router-link>
 
 
